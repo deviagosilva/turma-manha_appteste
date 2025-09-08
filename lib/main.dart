@@ -1,3 +1,4 @@
+import 'package:appteste/nova_tela.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -14,7 +15,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => MyHomePage(title: 'Flutter Demo Home Page'),
+        '/novatela': (context) => NovaTela(),
+      },
     );
   }
 }
@@ -51,8 +56,14 @@ class _MyHomePageState extends State<MyHomePage> {
             children: [
               Text("TEXTO AQUI"),
               SizedBox(height: 20),
-              ElevatedButton(onPressed: () {}, child: Text("um botão")),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/novatela');
+                },
+                child: Text("um botão"),
+              ),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Container(
                     height: 100,
